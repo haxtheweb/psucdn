@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
     - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v2
+      uses: aws-actions/configure-aws-credentials@3ce6fdc63e040bcb03a62ebbed5602c3366ae7d2 # v2.6.0
       with:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -24,7 +24,7 @@ jobs:
         aws s3 sync . s3://${{ secrets.AWS_S3_BUCKET_SIMPLE }} --delete --exclude ".git" --exclude ".git/*"
 
     - name: Cloudfront validation
-      uses: chetan/invalidate-cloudfront-action@master
+      uses: chetan/invalidate-cloudfront-action@74a68bb493a1022d52af8a4f26ce74103c3daf2f # v2.3
       env:
         DISTRIBUTION: ${{ secrets.AWS_DISTRIBUTION_PRODUCTION }}
         PATHS: '/*' 
@@ -34,7 +34,7 @@ jobs:
 
     - name: Send mail
       if: always()
-      uses: dawidd6/action-send-mail@v2
+      uses: dawidd6/action-send-mail@8e479bcc5dc5ed1bfb682f5a4a38bcaa8e364d7e # v2.2.1
       with:
         # mail server settings
         server_address: smtp.gmail.com
